@@ -22,3 +22,11 @@ npm run build
 로컬 주소: http://127.0.0.1:3122/
 
 React, TypeScript, Three.js, Vite로 구성했으며 별도 API는 사용하지 않습니다. 브랜드와 모델은 [Oakley Sphaera 공식 제품 정보](https://www.oakley.com/en-us/product/W0OO9403?variant=888392619181)를 참고했습니다. 생성 이미지는 콘셉트 연출용으로 실제 제품의 세부 형태와 다를 수 있습니다.
+
+## 화면용 글꼴
+
+`public/ride/PretendardPage.woff2`는 원본 가변 글꼴에서 이 페이지의 글자만 추린 파일입니다. 문구를 변경했다면 프로젝트 루트에서 FontTools와 Brotli가 설치된 환경으로 다시 생성합니다.
+
+```sh
+rg --no-filename -o '[^\x00-\x7F]' src index.html -g '*.{ts,tsx,css,html}' | pyftsubset public/ride/PretendardVariable.woff2 --text-file=/dev/stdin --unicodes=0020-007E,00A0-00FF,2000-206F --flavor=woff2 --layout-features='*' --name-IDs='*' --output-file=public/ride/PretendardPage.woff2
+```

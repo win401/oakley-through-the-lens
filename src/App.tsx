@@ -276,7 +276,7 @@ function Sprint({still}: {still:boolean}) {
       <span className="target model-target" id="eyewear" aria-hidden />
       <div className="finish">
         <div className="attack">
-          <img src="/ride/sprint.jpg" alt="산악 도로의 코너를 빠르게 돌아 나오는 사이클 선수" />
+          <img loading="lazy" decoding="async" src="/ride/sprint.jpg" alt="산악 도로의 코너를 빠르게 돌아 나오는 사이클 선수" />
           <div className="race-copy">
             <p className="overline"><i /> 03 / FINAL SPRINT</p>
             <h2 className="display" id="sprint-title"><span>FULL</span> <em>SEND.</em></h2>
@@ -285,7 +285,7 @@ function Sprint({still}: {still:boolean}) {
         </div>
         <div className="slash" aria-hidden="true" />
         <div className="focus">
-          <img src="/ride/focus.jpg" alt="사이클 선수의 미러 렌즈에 비친 산악 도로" />
+          <img loading="lazy" decoding="async" src="/ride/focus.jpg" alt="사이클 선수의 미러 렌즈에 비친 산악 도로" />
           <div className="race-copy">
             <p className="overline"><i /> OAKLEY / PRIZM ROAD</p>
             <h3 className="display">SPHAERA</h3>

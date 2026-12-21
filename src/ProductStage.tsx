@@ -140,16 +140,23 @@ export function ProductStage({still}: {still:boolean}) {
     surface.addEventListener("webglcontextrestored",()=>{
       if(scene) {setUnavailable(false);resize();}
     },{signal});
-    import("./eyewear").then(async ({createEyewear})=>{
-      if(signal.aborted) return;
-      const next = await createEyewear(surface,signal);
-      if(signal.aborted) {next.dispose();return;}
-      scene=next;
-      resize();
-      section.classList.add("model-ready");
-    }).catch(fallback);
+    // Warm up before the sprint reaches the photo-to-lens transition.
+    const proximity = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || signal.aborted) return;
+      proximity.disconnect();
+      import("./eyewear").then(async ({createEyewear})=>{
+        if(signal.aborted) return;
+        const next = await createEyewear(surface,signal);
+        if(signal.aborted) {next.dispose();return;}
+        scene=next;
+        resize();
+        section.classList.add("model-ready");
+      }).catch(fallback);
+    }, {rootMargin:"1100px 0px"});
+    proximity.observe(sprint);
     return ()=>{
       controller.abort();
+      proximity.disconnect();
       observer.disconnect();
       cancelAnimationFrame(frame);
       section.classList.remove("model-ready");
