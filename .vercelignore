@@ -1,0 +1,6 @@
+.env*
+*.pem
+*.local
+dist/
+work-log/
+README.md
